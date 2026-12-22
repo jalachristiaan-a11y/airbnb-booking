@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f5ef" />
+  <meta name="description" content="Explore sample Bohol countryside destinations and optional island experiences with Bohol Royal Palm Airbnb and Tours." />
+  <title>Bohol Tours | Bohol Royal Palm Airbnb and Tours</title>
+  <style>
+    :root { --ink:#183b39; --green:#355f53; --sand:#f7f5ef; --muted:#68726b; --line:#e3e2d9; --gold:#c49a61; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:82px; }
+    body { margin:0; color:var(--ink); background:var(--sand); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    img { display:block; width:100%; object-fit:cover; }
+    .wrap { width:min(1160px,calc(100% - 48px)); margin:auto; }
+    .topbar { position:sticky; z-index:5; top:0; background:#f7f5efed; border-bottom:1px solid #183b3914; backdrop-filter:blur(14px); }
+    .nav { height:74px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:10px; font:700 16px/1.12 Georgia,serif; }
+    .mark { display:grid; place-items:center; width:39px; height:39px; border-radius:50%; background:var(--green); color:white; font-size:20px; }
+    .brand small { display:block; margin-top:4px; font:600 9px/1.2 system-ui,sans-serif; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+    .navlinks { display:flex; align-items:center; gap:22px; font-size:12px; font-weight:700; }
+    .navlinks a:hover { color:#987341; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:45px; padding:0 19px; border:1px solid var(--green); border-radius:3px; background:var(--green); color:white; font-size:12px; font-weight:750; cursor:pointer; }
+    .toggle { display:none; padding:7px; border:0; background:none; color:var(--ink); font-size:25px; }
+    .hero { position:relative; overflow:hidden; padding:91px 0 92px; color:white; background:linear-gradient(95deg,#163e39 4%,#183b39e8 54%,#183b3970),url('https://upload.wikimedia.org/wikipedia/commons/f/f6/Chocolate_Hills_of_Bohol.jpg') center/cover; }
+    .hero-inner { max-width:720px; }
+    .kicker { margin:0 0 11px; color:#a67e4c; font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    .hero .kicker { color:#e1c69e; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { margin-bottom:16px; font:400 clamp(45px,7vw,74px)/1 Georgia,serif; letter-spacing:-.04em; }
+    h2 { margin-bottom:13px; font:400 clamp(34px,5vw,49px)/1.08 Georgia,serif; letter-spacing:-.035em; }
+    .hero p:not(.kicker) { max-width:610px; color:#e4ece6; font-size:15px; }
+    .stats { display:flex; flex-wrap:wrap; gap:9px; margin:24px 0; }
+    .stat { padding:7px 11px; border:1px solid #ffffff59; background:#ffffff10; border-radius:30px; font-size:11px; }
+    .section { padding:82px 0; }
+    .section.white { background:white; }
+    .section-head { max-width:740px; margin-bottom:35px; }
+    .lede { color:var(--muted); font-size:14px; }
+    .notice { margin:24px 0 0; padding:16px 18px; background:#fff1cf; border:1px solid #e7d59e; color:#514526; font-size:12px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:19px; }
+    .card { overflow:hidden; background:#fff; border:1px solid var(--line); }
+    .card img,.placeholder { height:205px; }
+    .card img { object-fit:cover; }
+    .placeholder { display:grid; place-items:center; padding:18px; text-align:center; color:#556a5d; background:linear-gradient(145deg,#e4eadf,#f1ede1); }
+    .placeholder span { display:block; max-width:230px; font:400 19px/1.3 Georgia,serif; }
+    .card-body { padding:18px 19px 19px; }
+    .card h3 { margin:0 0 3px; font:400 22px/1.2 Georgia,serif; }
+    .place { margin-bottom:10px; color:#997343; font-size:10px; font-weight:750; letter-spacing:.04em; }
+    .card-body > p:not(.place):not(.credit) { margin-bottom:11px; color:var(--muted); font-size:12px; }
+    .credit { margin:0; color:#718077; font-size:9px; line-height:1.5; }
+    .credit a { text-decoration:underline; text-underline-offset:2px; }
+    .note-line { margin:20px 0 0; color:var(--muted); font-size:11px; }
+    .optional-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .optional { padding:19px; background:#fff; border:1px solid var(--line); }
+    .optional h3 { margin:0 0 5px; font:400 19px Georgia,serif; }
+    .optional p { margin:0; color:var(--muted); font-size:11px; }
+    .tag { display:inline-block; margin-top:10px; padding:4px 8px; color:#735932; background:#f3e8d5; font-size:9px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    .inquiry { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:30px; background:var(--ink); color:#fff; }
+    .inquiry h2 { margin:0 0 5px; font-size:31px; }
+    .inquiry p { margin:0; color:#d5e0d7; font-size:12px; }
+    footer { padding:26px 0; color:#d9e0d9; background:#173633; font-size:10px; }
+    .foot { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+    .foot a { text-decoration:underline; text-underline-offset:2px; }
+    @media(max-width:850px) { .navlinks { gap:13px; font-size:11px; } .cards { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:650px) {
+      .wrap { width:min(100% - 36px,560px); }
+      .nav { height:66px; }
+      .brand { font-size:14px; }
+      .mark { width:35px; height:35px; }
+      .toggle { display:block; }
+      .navlinks { display:none; position:absolute; top:66px; left:0; right:0; padding:10px 22px 18px; align-items:stretch; flex-direction:column; gap:0; background:var(--sand); border-bottom:1px solid var(--line); font-size:13px; }
+      .navlinks.open { display:flex; }
+      .navlinks a { padding:9px 0; }
+      .navlinks .button { margin-top:6px; }
+      .hero { padding:70px 0 75px; }
+      .section { padding:64px 0; }
+      .cards,.optional-grid { grid-template-columns:1fr; }
+      .card img,.placeholder { height:220px; }
+      .inquiry { align-items:flex-start; flex-direction:column; padding:25px; }
+      .foot { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap nav">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">✦</span><span>Bohol Royal Palm<small>Airbnb and Tours</small></span></a>
+    <button class="toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="navlinks" aria-label="Main navigation"><a href="/#home">Home</a><a href="/#package">Package</a><a href="/#stay">Stay</a><a href="#destinations">Destinations</a><a href="#optional">Optional experiences</a><a href="/#contact">Contact</a><a class="button" href="/#contact">Inquire now</a></nav>
+  </div></header>
+  <main>
+    <section class="hero"><div class="wrap hero-inner"><p class="kicker">Bohol, at your own pace</p><h1>Make room for island days.</h1><p>The advertised package is a 4-day, 3-night stay for up to four guests, with two days of tours. Explore sample destinations and optional experiences below; the final schedule and inclusions must be confirmed with the operator.</p><div class="stats"><span class="stat">4 days / 3 nights</span><span class="stat">Up to 4 guests</span><span class="stat">2 advertised tour days</span><span class="stat">Airport pickup advertised · confirm details</span></div><a class="button" href="/#contact">Ask about the package</a></div></section>
+    <section class="section white" id="destinations"><div class="wrap">
+      <div class="section-head"><p class="kicker">Sample destinations</p><h2>Explore Bohol</h2><p class="lede">These are sample countryside and island stops only. The package advertises two tour days, but the final itinerary, entrance fees, transport and actual stops depend on confirmation from the operator.</p></div>
+      <div class="cards">
+        <article class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Chocolate_Hills_of_Bohol.jpg" alt="Distinctive hills of the Chocolate Hills" loading="lazy"><div class="card-body"><h3>Chocolate Hills</h3><p class="place">Carmen, Bohol</p><p>A famous landscape of distinctive cone-shaped hills.</p><p class="credit">Photo: Deng45 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Chocolate_Hills_of_Bohol.jpg" target="_blank" rel="noreferrer">Source</a></p></div></article>
+        <article class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Philippine_Tarsier_Bohol.jpg" alt="Philippine tarsier at a sanctuary" loading="lazy"><div class="card-body"><h3>Philippine Tarsier Sanctuary</h3><p class="place">Corella, Bohol</p><p>A protected viewing experience for the Philippine tarsier. Keep quiet, never touch or disturb wildlife, and follow sanctuary rules.</p><p class="credit">Photo: John Martin Perry · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Philippine_Tarsier_Bohol.jpg" target="_blank" rel="noreferrer">Source</a></p></div></article>
+        <article class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Hinagdanan_cave%2C_Bohol.jpg" alt="Natural formations inside Hinagdanan Cave" loading="lazy"><div class="card-body"><h3>Hinagdanan Cave</h3><p class="place">Dauis, Panglao Island</p><p>A limestone cave with natural formations and an underground pool.</p><p class="credit">Photo: Qaalvin · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Hinagdanan_cave,_Bohol.jpg" target="_blank" rel="noreferrer">Source</a></p></div></article>
+        <article class="card"><div class="placeholder" role="img" aria-label="No approved reference photo provided for Mirror of the World"><span>Photo to be supplied or approved</span></div><div class="card-body"><h3>Mirror of the World</h3><p class="place">Sikatuna, Bohol</p><p>A garden attraction featuring miniature landmark replicas. Confirm that this stop is part of your itinerary.</p></div></article>
+        <article class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Bilar_man-made_Forest.jpg" alt="Tall mahogany trees along the Bilar Man-Made Forest road" loading="lazy"><div class="card-body"><h3>Bilar Man-Made Forest</h3><p class="place">Bilar, Bohol</p><p>A scenic road lined with tall mahogany trees. Be careful near traffic and follow your guide’s directions for photos.</p><p class="credit">Photo: Daxster16 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Bilar_man-made_Forest.jpg" target="_blank" rel="noreferrer">Source</a></p></div></article>
+        <article class="card"><div class="placeholder" role="img" aria-label="No approved reference photo provided for the Sandugo Shrine"><span>Historic landmark · photo to be supplied</span></div><div class="card-body"><h3>Blood Compact / Sandugo Shrine</h3><p class="place">Tagbilaran City, Bohol</p><p>A historical monument associated with the Sandugo blood compact.</p></div></article>
+        <article class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Baclayon_Church_Bohol_1.jpg" alt="Interior of Baclayon Church" loading="lazy"><div class="card-body"><h3>Baclayon Church</h3><p class="place">Baclayon, Bohol</p><p>A historic church and heritage attraction. Respect religious services and site rules.</p><p class="credit">Photo: Philip Nalangan · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Baclayon_Church_Bohol_1.jpg" target="_blank" rel="noreferrer">Source</a></p></div></article>
+        <article class="card"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Alona_Beach%2C_Panglao.jpg" alt="Alona Beach on Panglao Island" loading="lazy"><div class="card-body"><h3>Panglao &amp; Alona Beach</h3><p class="place">Panglao, Bohol</p><p>White-sand shoreline, coastal scenery, restaurants and beach activities.</p><p class="credit">Photo: Marife.altabano · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Alona_Beach,_Panglao.jpg" target="_blank" rel="noreferrer">Source</a></p></div></article>
+        <article class="card"><div class="placeholder" role="img" aria-label="Sample heritage and cultural stops"><span>Other churches and cultural stops</span></div><div class="card-body"><h3>More heritage stops</h3><p class="place">Across Bohol</p><p>Other church, history and cultural stops may be possible. Ask the operator about the confirmed route.</p></div></article>
+      </div>
+      <p class="note-line">The attraction photos above are temporary destination references, not photographs of the accommodation. Each credited photo links to its source and license.</p>
+    </div></section>
+    <section class="section" id="optional"><div class="wrap">
+      <div class="section-head"><p class="kicker">Plan extra island time</p><h2>Optional experiences</h2><p class="lede">These activities are optional and are not included in the package price unless the operator confirms otherwise.</p></div>
+      <div class="optional-grid">
+        <article class="optional"><h3>Loboc River lunch cruise</h3><p>Ask about cruise availability, meal options and separate fees.</p><span class="tag">Optional · extra fees may apply</span></article>
+        <article class="optional"><h3>Dolphin watching</h3><p>Availability depends on conditions, operators and local rules.</p><span class="tag">Optional · extra fees may apply</span></article>
+        <article class="optional"><h3>Island hopping</h3><p>Ask about boat arrangements, schedule and included stops.</p><span class="tag">Optional · extra fees may apply</span></article>
+        <article class="optional"><h3>Balicasag snorkeling</h3><p>Marine activities, boat fees and access requirements should be confirmed.</p><span class="tag">Optional · extra fees may apply</span></article>
+        <article class="optional"><h3>Virgin Island sandbar</h3><p>Ask about tides, boat arrangements and current access conditions.</p><span class="tag">Optional · extra fees may apply</span></article>
+        <article class="optional"><h3>Banana boat ride</h3><p>Check availability, operator requirements and activity fees.</p><span class="tag">Optional · extra fees may apply</span></article>
+        <article class="optional"><h3>Parasailing</h3><p>Check weather, operator availability and activity fees.</p><span class="tag">Optional · extra fees may apply</span></article>
+      </div>
+      <p class="notice">Transportation or drop-off arrangements may be available for some optional activities. Activity, boat, entrance and other fees may be separate. Confirm all costs and arrangements with the operator before your trip.</p>
+    </div></section>
+    <section class="section white"><div class="wrap"><div class="inquiry"><div><h2>Want to plan a tour day?</h2><p>Ask about the current package, itinerary, optional activities and availability.</p></div><a class="button" href="/#contact">Send an inquiry</a></div></div></section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Bohol Royal Palm Airbnb and Tours · Rates, inclusions and itinerary subject to operator confirmation.</span><a href="/">Back to the resort website</a></div></footer>
+  <script>
+    const toggle=document.querySelector('.toggle'), links=document.querySelector('.navlinks');
+    toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>

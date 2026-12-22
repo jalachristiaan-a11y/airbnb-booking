@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+.next/
+app/
+components/
+next.config.ts
+package.json
+postcss.config.mjs
+tsconfig.json
+public/tour/

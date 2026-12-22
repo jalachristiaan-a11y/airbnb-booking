@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f5ef" />
+  <meta name="description" content="Discover Bohol Royal Palm Airbnb and Tours. Explore accommodation, Bohol tour destinations and reservation inquiries." />
+  <title>Bohol Royal Palm Airbnb and Tours</title>
+  <style>
+    :root { --ink:#183b39; --green:#355f53; --sand:#f7f5ef; --muted:#68726b; --line:#e3e2d9; --gold:#c49a61; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:88px; }
+    body { margin:0; color:var(--ink); background:var(--sand); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    img { display:block; width:100%; object-fit:cover; }
+    .wrap { width:min(1160px, calc(100% - 48px)); margin:auto; }
+    .topbar { position:sticky; z-index:20; top:0; background:#f7f5efed; border-bottom:1px solid #183b3914; backdrop-filter:blur(14px); }
+    .nav { height:78px; display:flex; align-items:center; justify-content:space-between; gap:26px; }
+    .brand { display:flex; align-items:center; gap:11px; font-family:Georgia,serif; font-size:17px; font-weight:700; line-height:1.15; letter-spacing:.01em; }
+    .brand-mark { display:grid; place-items:center; width:41px; height:41px; color:white; background:var(--green); border-radius:50%; font-size:21px; }
+    .brand small { display:block; margin-top:4px; font:600 9px/1.2 system-ui,sans-serif; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+    .links { display:flex; align-items:center; gap:23px; font-size:12px; font-weight:650; }
+    .links a:not(.button):hover { color:#987341; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 21px; border:1px solid var(--green); border-radius:3px; background:var(--green); color:white; font-size:12px; font-weight:700; letter-spacing:.035em; transition:transform .2s, background .2s; cursor:pointer; }
+    .button:hover { transform:translateY(-2px); background:#24483e; }
+    .button.ghost { color:var(--ink); background:transparent; border-color:#ffffffa8; }
+    .menu-toggle { display:none; border:0; background:none; color:var(--ink); font-size:25px; }
+    .hero { min-height:min(730px, calc(100svh - 78px)); position:relative; display:grid; align-items:center; overflow:hidden; color:white; background:#284c43; }
+    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(13,37,34,.78) 0%,rgba(15,39,36,.52) 47%,rgba(15,39,36,.12) 100%),url('/public/images/resort/house-exterior.jpg') center 54%/cover; transform:scale(1.01); }
+    .hero .wrap { width:min(1450px, calc(100% - 48px)); }
+    .hero-content { position:relative; z-index:1; width:calc(100% - clamp(0px, 3vw, 48px)); max-width:680px; margin-left:clamp(0px, 3vw, 48px); padding:95px 0 110px; }
+    .eyebrow { margin:0 0 16px; font-size:10px; font-weight:750; letter-spacing:.25em; text-transform:uppercase; color:#d9c39d; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:690px; margin-bottom:19px; font:400 clamp(48px,7vw,82px)/.99 Georgia,"Times New Roman",serif; letter-spacing:-.045em; }
+    .hero-copy { max-width:500px; margin-bottom:30px; color:#f0eee7; font-size:16px; }
+    .actions { display:flex; flex-wrap:wrap; gap:11px; }
+    .hero .button { min-height:50px; }
+    .hero .button.ghost { color:var(--ink); background:var(--sand); border-color:var(--sand); }
+    .section { padding:105px 0; }
+    .section.white { background:#fff; }
+    .section-head { max-width:670px; margin-bottom:45px; }
+    .section-head.center { margin-inline:auto; text-align:center; }
+    .kicker { margin:0 0 10px; color:#a67e4c; font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    h2 { margin-bottom:14px; font:400 clamp(36px,5vw,53px)/1.06 Georgia,"Times New Roman",serif; letter-spacing:-.035em; }
+    .lede { margin-bottom:0; color:var(--muted); font-size:15px; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:75px; }
+    .about-photo { min-height:460px; position:relative; }
+    .about-photo img { position:absolute; inset:0; height:100%; }
+    .about-copy p:not(.kicker) { color:var(--muted); }
+    .text-link { display:inline-block; margin-top:11px; color:var(--green); border-bottom:1px solid #b4bcae; font-size:12px; font-weight:750; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .card { background:white; border:1px solid var(--line); }
+    .card img { height:235px; }
+    .card-body { padding:22px 23px 25px; }
+    .card h3 { margin-bottom:8px; font:400 25px/1.15 Georgia,serif; }
+    .card p { min-height:48px; margin-bottom:17px; color:var(--muted); font-size:13px; }
+    .card .meta { min-height:auto; margin:0; color:var(--green); font-size:11px; font-weight:750; letter-spacing:.04em; }
+    .amenities { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; border:1px solid var(--line); background:var(--line); }
+    .amenity { min-height:180px; padding:27px 25px; background:#fff; }
+    .amenity-icon { display:grid; place-items:center; width:39px; height:39px; margin-bottom:19px; border-radius:50%; background:#edf1eb; color:var(--green); font-size:19px; }
+    .amenity h3 { margin-bottom:6px; font:400 20px Georgia,serif; }
+    .amenity p { margin:0; color:var(--muted); font-size:12px; }
+    .rate-panel { display:grid; grid-template-columns:1.1fr .9fr; overflow:hidden; color:white; background:var(--ink); }
+    .rate-photo { min-height:390px; }
+    .rate-photo img { height:100%; }
+    .rate-copy { display:flex; flex-direction:column; justify-content:center; padding:clamp(28px,6vw,72px); }
+    .rate-copy h2 { max-width:420px; }
+    .rate-copy p { color:#d0d9d1; font-size:14px; }
+    .rate-copy .button { align-self:flex-start; margin-top:13px; color:var(--ink); background:#e3c79e; border-color:#e3c79e; }
+    .gallery { display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:210px; gap:12px; }
+    .gallery img { height:100%; }
+    .contact-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:65px; }
+    .contact-info { display:grid; gap:18px; margin:28px 0; }
+    .contact-item { display:flex; gap:13px; align-items:flex-start; }
+    .contact-icon { flex:none; display:grid; place-items:center; width:37px; height:37px; border:1px solid var(--line); border-radius:50%; color:var(--green); }
+    .contact-item strong { display:block; font-size:12px; }
+    .contact-item span,.contact-item a { color:var(--muted); font-size:13px; }
+    .inquiry { padding:30px; background:#fff; border:1px solid var(--line); }
+    .inquiry h3 { margin-bottom:5px; font:400 27px Georgia,serif; }
+    .inquiry > p { color:var(--muted); font-size:12px; }
+    .field-row { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    label { display:block; margin:13px 0 5px; font-size:11px; font-weight:700; }
+    input,textarea { width:100%; padding:11px 12px; border:1px solid #dcded8; border-radius:2px; color:var(--ink); background:#fff; font:13px inherit; }
+    textarea { min-height:86px; resize:vertical; }
+    .inquiry button { width:100%; margin-top:15px; }
+    .form-note { min-height:20px; margin:9px 0 0!important; color:var(--green)!important; font-size:11px!important; }
+    footer.site-footer { padding:28px 0; color:#d9e0d9; background:#173633; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; font-size:11px; }
+    .footer-inner a { text-decoration:underline; text-underline-offset:3px; }
+    @media (max-width:950px) { .links { gap:13px; font-size:11px; } .about-grid { gap:38px; } .amenities { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:720px) {
+      .wrap { width:min(100% - 36px, 560px); }
+      .nav { height:68px; }
+      .brand { font-size:14px; }
+      .brand-mark { width:36px; height:36px; }
+      .menu-toggle { display:block; }
+      .links { display:none; position:absolute; top:68px; left:0; right:0; padding:12px 22px 20px; background:var(--sand); border-bottom:1px solid var(--line); align-items:stretch; flex-direction:column; gap:0; font-size:13px; }
+      .links.open { display:flex; }
+      .links a { padding:10px 0; }
+      .links .button { margin-top:7px; }
+      .hero { min-height:650px; min-height:calc(93svh - 68px); }
+      .hero .wrap { width:min(100% - 36px,560px); }
+      .hero-content { width:calc(100% - clamp(0px, 3vw, 18px)); margin-left:clamp(0px, 3vw, 18px); }
+      .hero::before { background:linear-gradient(90deg,rgba(13,37,34,.77),rgba(13,37,34,.34)),url('/public/images/resort/house-exterior.jpg') center/cover; }
+      .hero-content { padding:72px 0 82px; }
+      .hero-copy { font-size:14px; }
+      .section { padding:75px 0; }
+      .about-grid,.contact-grid { grid-template-columns:1fr; gap:30px; }
+      .about-photo { min-height:330px; order:2; }
+      .cards { grid-template-columns:1fr; gap:16px; }
+      .card img { height:235px; }
+      .card p { min-height:0; }
+      .amenities { grid-template-columns:1fr 1fr; }
+      .amenity { min-height:165px; padding:19px 16px; }
+      .rate-panel { grid-template-columns:1fr; }
+      .rate-photo { min-height:260px; }
+      .rate-copy { padding:34px 25px 40px; }
+      .gallery { grid-template-columns:1fr 1fr; grid-auto-rows:180px; gap:8px; }
+      .inquiry { padding:22px; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span><span>Bohol Royal Palm<small>Airbnb and Tours</small></span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="links" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#package">Package</a><a href="#stay">Stay</a><a href="/tours.html">Tours</a><a href="#amenities">Amenities</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+        <a class="button" href="#contact">Plan your stay</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Your Bohol island escape</p>
+        <h1>Slow down.<br>Stay a little longer.</h1>
+        <p class="hero-copy">Welcome to Bohol Royal Palm Airbnb and Tours. Enjoy a 4-day, 3-night Panglao stay with accommodation for up to four guests and two advertised tour days. Confirm current package details with the operator.</p>
+        <div class="actions"><a class="button" href="#package">Explore the package</a><a class="button ghost" href="#contact">Send a reservation inquiry</a></div>
+      </div>
+    </section>
+    <section class="section white" id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy"><p class="kicker">A warm Bohol welcome</p><h2>Room to relax, space to explore.</h2><p>Settle into a comfortable stay and use Bohol Royal Palm Airbnb and Tours as your starting point for an island getaway. Whether you’re here to rest or discover more of Bohol, we’re happy to help you plan your visit.</p><a class="text-link" href="#contact">Get in touch about your stay →</a></div>
+        <div class="about-photo"><img src="/public/images/resort/house-entry.jpg" alt="Front entrance of the resort house"></div>
+      </div>
+    </section>
+    <section class="section" id="package">
+      <div class="wrap">
+        <div class="section-head"><p class="kicker">Stay and discover</p><h2>The advertised Bohol package</h2><p class="lede">A 4-day, 3-night stay for up to four guests, with two tour days and airport pickup advertised. Confirm the final inclusions, schedule, pickup details and availability directly with the operator.</p></div>
+        <div class="amenities">
+          <article class="amenity"><span class="amenity-icon">⌂</span><h3>4 days / 3 nights</h3><p>Accommodation package in the Panglao area.</p></article>
+          <article class="amenity"><span class="amenity-icon">♧</span><h3>Up to 4 guests</h3><p>Confirm room setup and guest capacity for your dates.</p></article>
+          <article class="amenity"><span class="amenity-icon">⌁</span><h3>2 tour days</h3><p>Stops and the final itinerary must be confirmed.</p></article>
+          <article class="amenity"><span class="amenity-icon">✈</span><h3>Airport pickup</h3><p>Advertised as included; ask about pickup details and conditions.</p></article>
+        </div>
+        <p class="lede" style="margin-top:20px">Contact us for the current package rate. Rates, inclusions and availability are subject to confirmation.</p>
+      </div>
+    </section>
+    <section class="section" id="stay">
+      <div class="wrap">
+        <div class="section-head"><p class="kicker">Find your kind of stay</p><h2>Accommodations</h2><p class="lede">Choose a relaxed space for your visit. Ask us about current availability, room details and rates.</p></div>
+        <div class="cards">
+          <article class="card"><img src="/public/images/resort/bunk-bedroom.jpg" alt="Bunk beds in a guest bedroom"><div class="card-body"><h3>Family Bedroom</h3><p>A comfortable sleeping space with bunk beds for a family stay.</p><p class="meta">Availability and rates on inquiry</p></div></article>
+          <article class="card"><img src="/public/images/resort/kitchenette.jpg" alt="Kitchenette with sink, microwave and refrigerator"><div class="card-body"><h3>Kitchenette</h3><p>A handy kitchen area with a sink, microwave and refrigerator.</p><p class="meta">Availability and rates on inquiry</p></div></article>
+          <article class="card"><img src="/public/images/resort/dining-room.jpg" alt="Dining table in the shared dining area"><div class="card-body"><h3>Dining Area</h3><p>A shared table for sitting down and enjoying a meal together.</p><p class="meta">Availability and rates on inquiry</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section white" id="explore">
+      <div class="wrap about-grid">
+        <div class="about-copy"><p class="kicker">See more of Bohol</p><h2>Plan the island days around your stay.</h2><p>Explore sample countryside stops and optional island experiences. The package advertises two tour days, but the final stops, schedule, fees and availability should be confirmed with the operator.</p><a class="button" href="/tours.html">Explore Bohol tours</a></div>
+        <div class="about-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Chocolate_Hills_of_Bohol.jpg" alt="Chocolate Hills in Bohol" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="section white" id="amenities">
+      <div class="wrap">
+        <div class="section-head center"><p class="kicker">Make yourself at home</p><h2>Amenities &amp; experiences</h2><p class="lede">The source package lists these facilities and provisions. Ask the operator to confirm what is currently available and included with your stay.</p></div>
+        <div class="amenities">
+          <article class="amenity"><span class="amenity-icon">◌</span><h3>Swimming pool</h3><p>Listed in the package information; confirm current access with the operator.</p></article>
+          <article class="amenity"><span class="amenity-icon">♨</span><h3>Kitchen and dining</h3><p>Photos show a kitchen and dining area. Confirm guest access and current provisions.</p></article>
+          <article class="amenity"><span class="amenity-icon">⌁</span><h3>Wi-Fi and TV</h3><p>Listed in the package information; ask the operator to confirm availability.</p></article>
+          <article class="amenity"><span class="amenity-icon">✧</span><h3>Guest provisions</h3><p>Some food supplies are mentioned. Confirm current items and quantities before arrival.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="rates">
+      <div class="wrap rate-panel">
+        <div class="rate-photo"><img src="/public/images/resort/bunk-bedroom.jpg" alt="Bedroom at Bohol Royal Palm Airbnb and Tours"></div>
+        <div class="rate-copy"><p class="kicker">Plan your visit</p><h2>Rates made for your dates.</h2><p>Rates can vary by room, group size and travel dates. Send us a quick inquiry and we’ll share current pricing and availability.</p><a class="button" href="#contact">Ask about rates</a></div>
+      </div>
+    </section>
+    <section class="section white" id="gallery">
+      <div class="wrap">
+        <div class="section-head center"><p class="kicker">A glimpse of your getaway</p><h2>Gallery</h2><p class="lede">A few inviting spaces to get your Bohol escape started.</p></div>
+        <div class="gallery"><img src="/public/images/resort/house-exterior.jpg" alt="Resort house exterior in the afternoon"><img src="/public/images/resort/house-entry.jpg" alt="Front entry of the resort house"><img src="/public/images/resort/kitchenette.jpg" alt="Kitchenette"><img src="/public/images/resort/bunk-bedroom.jpg" alt="Bunk beds in a bedroom"><img src="/public/images/resort/dining-area.jpg" alt="Dining table and chairs"><img src="/public/images/resort/dining-room.jpg" alt="Dining area with kitchenette"></div>
+      </div>
+    </section>
+    <section class="section" id="contact">
+      <div class="wrap contact-grid">
+        <div><p class="kicker">We’d love to hear from you</p><h2>Let’s plan your Bohol stay.</h2><p class="lede">Send an inquiry with your preferred dates and group size. We’ll get back to you with the details.</p>
+          <div class="contact-info">
+            <div class="contact-item"><span class="contact-icon">⌖</span><div><strong>Location</strong><span>Panglao, Bohol, Philippines</span></div></div>
+            <div class="contact-item"><span class="contact-icon">f</span><div><strong>Facebook Messenger</strong><a href="https://www.facebook.com/messages/" target="_blank" rel="noreferrer">Open Messenger and contact the resort</a></div></div>
+            <div class="contact-item"><span class="contact-icon">☎</span><div><strong>Phone</strong><span>Phone number to be added by the resort</span></div></div>
+          </div>
+        </div>
+        <form class="inquiry" id="inquiry-form"><h3>Reservation inquiry</h3><p>Share a few details so the resort can check your stay.</p>
+          <div class="field-row"><div><label for="guest">Your name</label><input id="guest" name="guest" autocomplete="name" required></div><div><label for="people">Guests</label><input id="people" name="people" type="number" min="1" value="2" required></div></div>
+          <div class="field-row"><div><label for="arrival">Arrival</label><input id="arrival" name="arrival" type="date" required></div><div><label for="departure">Departure</label><input id="departure" name="departure" type="date" required></div></div>
+          <label for="message">Anything else?</label><textarea id="message" name="message" placeholder="Room preference or questions"></textarea>
+          <button class="button" type="submit">Prepare my inquiry</button><p class="form-note" id="form-note" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>© <span id="year"></span> Bohol Royal Palm Airbnb and Tours</span><a href="#home">Back to top ↑</a></div></footer>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.links');
+    toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('inquiry-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const inquiry = `Reservation inquiry for Bohol Royal Palm Airbnb and Tours\nName: ${data.get('guest')}\nGuests: ${data.get('people')}\nArrival: ${data.get('arrival')}\nDeparture: ${data.get('departure')}\nMessage: ${data.get('message') || 'None'}`;
+      try {
+        await navigator.clipboard.writeText(inquiry);
+        document.getElementById('form-note').textContent = 'Inquiry copied. Open Messenger above and paste it to send to the resort.';
+      } catch {
+        document.getElementById('form-note').textContent = 'Your inquiry is ready. Please copy the details and send them through Messenger.';
+      }
+    });
+  </script>
+</body>
+</html>
