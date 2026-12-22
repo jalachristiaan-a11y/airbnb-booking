@@ -17,4 +17,4 @@ createServer(async (req, res) => {
     res.writeHead(404);
     res.end('Not found');
   }
-}).listen(3001, '127.0.0.1', () => console.log('Home Tour preview: http://localhost:3001'));
+}).listen(3001, '127.0.0.1', () => console.log('Bohol Royal Palm Airbnb and Tours: http://localhost:3001'));
