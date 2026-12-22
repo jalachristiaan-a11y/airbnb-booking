@@ -26,7 +26,7 @@
     .button.ghost { color:var(--ink); background:transparent; border-color:#ffffffa8; }
     .menu-toggle { display:none; border:0; background:none; color:var(--ink); font-size:25px; }
     .hero { min-height:min(730px, calc(100svh - 78px)); position:relative; display:grid; align-items:center; overflow:hidden; color:white; background:#284c43; }
-    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(13,37,34,.78) 0%,rgba(15,39,36,.52) 47%,rgba(15,39,36,.12) 100%),url('/public/images/resort/house-exterior.jpg') center 54%/cover; transform:scale(1.01); }
+    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(13,37,34,.78) 0%,rgba(15,39,36,.52) 47%,rgba(15,39,36,.12) 100%),url('/images/resort/house-exterior.jpg') center 54%/cover; transform:scale(1.01); }
     .hero .wrap { width:min(1450px, calc(100% - 48px)); }
     .hero-content { position:relative; z-index:1; width:calc(100% - clamp(0px, 3vw, 48px)); max-width:680px; margin-left:clamp(0px, 3vw, 48px); padding:95px 0 110px; }
     .eyebrow { margin:0 0 16px; font-size:10px; font-weight:750; letter-spacing:.25em; text-transform:uppercase; color:#d9c39d; }
@@ -101,7 +101,7 @@
       .hero { min-height:650px; min-height:calc(93svh - 68px); }
       .hero .wrap { width:min(100% - 36px,560px); }
       .hero-content { width:calc(100% - clamp(0px, 3vw, 18px)); margin-left:clamp(0px, 3vw, 18px); }
-      .hero::before { background:linear-gradient(90deg,rgba(13,37,34,.77),rgba(13,37,34,.34)),url('/public/images/resort/house-exterior.jpg') center/cover; }
+      .hero::before { background:linear-gradient(90deg,rgba(13,37,34,.77),rgba(13,37,34,.34)),url('/images/resort/house-exterior.jpg') center/cover; }
       .hero-content { padding:72px 0 82px; }
       .hero-copy { font-size:14px; }
       .section { padding:75px 0; }
@@ -145,28 +145,28 @@
     <section class="section white" id="about">
       <div class="wrap about-grid">
         <div class="about-copy"><p class="kicker">A warm Bohol welcome</p><h2>Room to relax, space to explore.</h2><p>Settle into a comfortable stay and use Bohol Royal Palm Airbnb and Tours as your starting point for an island getaway. Whether you’re here to rest or discover more of Bohol, we’re happy to help you plan your visit.</p><a class="text-link" href="#contact">Get in touch about your stay →</a></div>
-        <div class="about-photo"><img src="/public/images/resort/house-entry.jpg" alt="Front entrance of the resort house"></div>
+        <div class="about-photo"><img src="/images/resort/house-entry.jpg" alt="Front entrance of the resort house"></div>
       </div>
     </section>
     <section class="section" id="package">
       <div class="wrap">
-        <div class="section-head"><p class="kicker">Stay and discover</p><h2>The advertised Bohol package</h2><p class="lede">A 4-day, 3-night stay for up to four guests, with two tour days and airport pickup advertised. Confirm the final inclusions, schedule, pickup details and availability directly with the operator.</p></div>
+        <div class="section-head"><p class="kicker">Stay and discover</p><h2>The advertised Bohol package</h2><p class="lede" data-admin-description>A 4-day, 3-night stay for up to four guests, with two tour days and airport pickup advertised. Confirm the final inclusions, schedule, pickup details and availability directly with the operator.</p></div>
         <div class="amenities">
           <article class="amenity"><span class="amenity-icon">⌂</span><h3>4 days / 3 nights</h3><p>Accommodation package in the Panglao area.</p></article>
           <article class="amenity"><span class="amenity-icon">♧</span><h3>Up to 4 guests</h3><p>Confirm room setup and guest capacity for your dates.</p></article>
           <article class="amenity"><span class="amenity-icon">⌁</span><h3>2 tour days</h3><p>Stops and the final itinerary must be confirmed.</p></article>
           <article class="amenity"><span class="amenity-icon">✈</span><h3>Airport pickup</h3><p>Advertised as included; ask about pickup details and conditions.</p></article>
         </div>
-        <p class="lede" style="margin-top:20px">Contact us for the current package rate. Rates, inclusions and availability are subject to confirmation.</p>
+        <p class="lede" data-admin-price style="margin-top:20px">Contact us for the current package rate. Rates, inclusions and availability are subject to confirmation.</p>
       </div>
     </section>
     <section class="section" id="stay">
       <div class="wrap">
         <div class="section-head"><p class="kicker">Find your kind of stay</p><h2>Accommodations</h2><p class="lede">Choose a relaxed space for your visit. Ask us about current availability, room details and rates.</p></div>
         <div class="cards">
-          <article class="card"><img src="/public/images/resort/bunk-bedroom.jpg" alt="Bunk beds in a guest bedroom"><div class="card-body"><h3>Family Bedroom</h3><p>A comfortable sleeping space with bunk beds for a family stay.</p><p class="meta">Availability and rates on inquiry</p></div></article>
-          <article class="card"><img src="/public/images/resort/kitchenette.jpg" alt="Kitchenette with sink, microwave and refrigerator"><div class="card-body"><h3>Kitchenette</h3><p>A handy kitchen area with a sink, microwave and refrigerator.</p><p class="meta">Availability and rates on inquiry</p></div></article>
-          <article class="card"><img src="/public/images/resort/dining-room.jpg" alt="Dining table in the shared dining area"><div class="card-body"><h3>Dining Area</h3><p>A shared table for sitting down and enjoying a meal together.</p><p class="meta">Availability and rates on inquiry</p></div></article>
+          <article class="card"><img src="/images/resort/bunk-bedroom.jpg" alt="Bunk beds in a guest bedroom"><div class="card-body"><h3>Family Bedroom</h3><p>A comfortable sleeping space with bunk beds for a family stay.</p><p class="meta">Availability and rates on inquiry</p></div></article>
+          <article class="card"><img src="/images/resort/kitchenette.jpg" alt="Kitchenette with sink, microwave and refrigerator"><div class="card-body"><h3>Kitchenette</h3><p>A handy kitchen area with a sink, microwave and refrigerator.</p><p class="meta">Availability and rates on inquiry</p></div></article>
+          <article class="card"><img src="/images/resort/dining-room.jpg" alt="Dining table in the shared dining area"><div class="card-body"><h3>Dining Area</h3><p>A shared table for sitting down and enjoying a meal together.</p><p class="meta">Availability and rates on inquiry</p></div></article>
         </div>
       </div>
     </section>
@@ -189,14 +189,14 @@
     </section>
     <section class="section" id="rates">
       <div class="wrap rate-panel">
-        <div class="rate-photo"><img src="/public/images/resort/bunk-bedroom.jpg" alt="Bedroom at Bohol Royal Palm Airbnb and Tours"></div>
+        <div class="rate-photo"><img src="/images/resort/bunk-bedroom.jpg" alt="Bedroom at Bohol Royal Palm Airbnb and Tours"></div>
         <div class="rate-copy"><p class="kicker">Plan your visit</p><h2>Rates made for your dates.</h2><p>Rates can vary by room, group size and travel dates. Send us a quick inquiry and we’ll share current pricing and availability.</p><a class="button" href="#contact">Ask about rates</a></div>
       </div>
     </section>
     <section class="section white" id="gallery">
       <div class="wrap">
         <div class="section-head center"><p class="kicker">A glimpse of your getaway</p><h2>Gallery</h2><p class="lede">A few inviting spaces to get your Bohol escape started.</p></div>
-        <div class="gallery"><img src="/public/images/resort/house-exterior.jpg" alt="Resort house exterior in the afternoon" loading="lazy"><img src="/public/images/resort/poolside-pavilion.png" alt="Swimming pool beside the covered pavilion" loading="lazy"><img src="/public/images/resort/house-entry.jpg" alt="Front entry of the resort house" loading="lazy"><img src="/public/images/resort/poolside-garden.png" alt="Swimming pool and surrounding palms" loading="lazy"><img src="/public/images/resort/kitchenette.jpg" alt="Kitchenette" loading="lazy"><img src="/public/images/resort/bunk-bedroom.jpg" alt="Bunk beds in a bedroom" loading="lazy"><img src="/public/images/resort/dining-area.jpg" alt="Dining table and chairs" loading="lazy"><img src="/public/images/resort/poolside-pool.png" alt="Swimming pool and pavilion" loading="lazy"><img src="/public/images/resort/dining-room.jpg" alt="Dining area with kitchenette" loading="lazy"></div>
+        <div class="gallery"><img src="/images/resort/house-exterior.jpg" alt="Resort house exterior in the afternoon" loading="lazy"><img src="/images/resort/poolside-pavilion.png" alt="Swimming pool beside the covered pavilion" loading="lazy"><img src="/images/resort/house-entry.jpg" alt="Front entry of the resort house" loading="lazy"><img src="/images/resort/poolside-garden.png" alt="Swimming pool and surrounding palms" loading="lazy"><img src="/images/resort/kitchenette.jpg" alt="Kitchenette" loading="lazy"><img src="/images/resort/bunk-bedroom.jpg" alt="Bunk beds in a bedroom" loading="lazy"><img src="/images/resort/dining-area.jpg" alt="Dining table and chairs" loading="lazy"><img src="/images/resort/poolside-pool.png" alt="Swimming pool and pavilion" loading="lazy"><img src="/images/resort/dining-room.jpg" alt="Dining area with kitchenette" loading="lazy"></div>
       </div>
     </section>
     <section class="section" id="contact">
@@ -212,6 +212,7 @@
         </div>
         <form class="inquiry" id="inquiry-form"><h3>Reservation inquiry</h3><p>Share a few details so the resort can check your stay.</p>
           <div class="field-row"><div><label for="guest">Your name</label><input id="guest" name="guest" autocomplete="name" required></div><div><label for="people">Guests</label><input id="people" name="people" type="number" min="1" value="2" required></div></div>
+          <div class="field-row"><div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div><div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div></div>
           <div class="field-row"><div><label for="arrival">Arrival</label><input id="arrival" name="arrival" type="date" required></div><div><label for="departure">Departure</label><input id="departure" name="departure" type="date" required></div></div>
           <label for="message">Anything else?</label><textarea id="message" name="message" placeholder="Room preference or questions"></textarea>
           <button class="button" type="submit">Prepare my inquiry</button><p class="form-note" id="form-note" aria-live="polite"></p>
@@ -219,22 +220,34 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><span>© <span id="year"></span> Bohol Royal Palm Airbnb and Tours</span><a href="#home">Back to top ↑</a></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>© <span id="year"></span> Bohol Royal Palm Airbnb and Tours</span><div><a href="#home">Back to top ↑</a><span aria-hidden="true"> · </span><a href="/admin">Owner login</a></div></div></footer>
   <script>
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.links');
     toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); });
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }));
     document.getElementById('year').textContent = new Date().getFullYear();
+    fetch('/api/content').then(response => response.ok ? response.json() : null).then(content => {
+      if (!content) return;
+      if (content.price) document.querySelector('[data-admin-price]').textContent = content.price;
+      if (content.description) document.querySelector('[data-admin-description]').textContent = content.description;
+      if (Array.isArray(content.pictures)) content.pictures.forEach(src => {
+        const img = document.createElement('img'); img.src = src; img.alt = 'Resort'; img.loading = 'lazy';
+        document.querySelector('.gallery').append(img);
+      });
+    }).catch(() => {});
     document.getElementById('inquiry-form').addEventListener('submit', async event => {
       event.preventDefault();
       const data = new FormData(event.currentTarget);
-      const inquiry = `Reservation inquiry for Bohol Royal Palm Airbnb and Tours\nName: ${data.get('guest')}\nGuests: ${data.get('people')}\nArrival: ${data.get('arrival')}\nDeparture: ${data.get('departure')}\nMessage: ${data.get('message') || 'None'}`;
+      const message = `Guests: ${data.get('people')}\nArrival: ${data.get('arrival')}\nDeparture: ${data.get('departure')}\n\n${data.get('message') || 'No additional message.'}`;
+      const inquiry = `Reservation inquiry for Bohol Royal Palm Airbnb and Tours\nName: ${data.get('guest')}\nEmail: ${data.get('email') || 'Not provided'}\nPhone: ${data.get('phone') || 'Not provided'}\n${message}`;
       try {
-        await navigator.clipboard.writeText(inquiry);
-        document.getElementById('form-note').textContent = 'Inquiry copied. Open the resort Messenger link above and paste it to send.';
+        const response = await fetch('/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: data.get('guest'), email: data.get('email'), phone: data.get('phone'), message }) });
+        if (response.ok) { document.getElementById('form-note').textContent = 'Inquiry sent. The resort will follow up with you.'; event.currentTarget.reset(); return; }
+        throw new Error('Inquiry server unavailable');
       } catch {
-        document.getElementById('form-note').textContent = 'Your inquiry is ready. Copy the details and send them through the resort Messenger link above.';
+        try { await navigator.clipboard.writeText(inquiry); } catch {}
+        document.getElementById('form-note').textContent = 'The inquiry server is unavailable. Details copied if clipboard access is allowed; please send them through Messenger.';
       }
     });
   </script>
