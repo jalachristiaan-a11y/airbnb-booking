@@ -204,8 +204,10 @@
         <div><p class="kicker">We’d love to hear from you</p><h2>Let’s plan your Bohol stay.</h2><p class="lede">Send an inquiry with your preferred dates and group size. We’ll get back to you with the details.</p>
           <div class="contact-info">
             <div class="contact-item"><span class="contact-icon">⌖</span><div><strong>Location</strong><span>Panglao, Bohol, Philippines</span></div></div>
-            <div class="contact-item"><span class="contact-icon">f</span><div><strong>Facebook Messenger</strong><a href="https://www.facebook.com/messages/" target="_blank" rel="noreferrer">Open Messenger and contact the resort</a></div></div>
-            <div class="contact-item"><span class="contact-icon">☎</span><div><strong>Phone</strong><span>Phone number to be added by the resort</span></div></div>
+            <div class="contact-item"><span class="contact-icon">f</span><div><strong>Facebook page</strong><a href="https://www.facebook.com/my.bohol.air.bnb.for.rent" target="_blank" rel="noreferrer">Bohol Royal Palm Airbnb and Tours</a></div></div>
+            <div class="contact-item"><span class="contact-icon">✉</span><div><strong>Facebook Messenger</strong><a href="https://m.me/my.bohol.air.bnb.for.rent" target="_blank" rel="noreferrer">Message the resort</a></div></div>
+            <div class="contact-item"><span class="contact-icon">f</span><div><strong>Owner</strong><a href="https://www.facebook.com/cskilen1998/" target="_blank" rel="noreferrer">Sheila Kawaii</a></div></div>
+            <div class="contact-item"><span class="contact-icon">☎</span><div><strong>Phone</strong><a href="tel:4252201085">425-220-1085</a></div></div>
           </div>
         </div>
         <form class="inquiry" id="inquiry-form"><h3>Reservation inquiry</h3><p>Share a few details so the resort can check your stay.</p>
@@ -230,9 +232,9 @@
       const inquiry = `Reservation inquiry for Bohol Royal Palm Airbnb and Tours\nName: ${data.get('guest')}\nGuests: ${data.get('people')}\nArrival: ${data.get('arrival')}\nDeparture: ${data.get('departure')}\nMessage: ${data.get('message') || 'None'}`;
       try {
         await navigator.clipboard.writeText(inquiry);
-        document.getElementById('form-note').textContent = 'Inquiry copied. Open Messenger above and paste it to send to the resort.';
+        document.getElementById('form-note').textContent = 'Inquiry copied. Open the resort Messenger link above and paste it to send.';
       } catch {
-        document.getElementById('form-note').textContent = 'Your inquiry is ready. Please copy the details and send them through Messenger.';
+        document.getElementById('form-note').textContent = 'Your inquiry is ready. Copy the details and send them through the resort Messenger link above.';
       }
     });
   </script>

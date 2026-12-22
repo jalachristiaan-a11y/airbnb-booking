@@ -20,7 +20,7 @@ Open <http://localhost:3001>. The server serves `index.html`, `tours.html`, and 
 
 ## Update before publishing
 
-Confirm the official business name, exact address, room capacity and details, amenities, tour itinerary, airport pickup conditions, current rates, and availability with the operator. Replace or wire up the placeholder phone, Facebook/Messenger, and contact links with details supplied by the owner. The inquiry form currently copies a message for the guest to paste into Messenger; it does not send or reserve anything automatically.
+Confirm the exact address, room capacity and details, amenities, tour itinerary, airport pickup conditions, current rates, and availability with the operator. The phone and Facebook links are set to the contact details supplied by the owner. The inquiry form currently copies a message for the guest to paste into Messenger; it does not send or reserve anything automatically.
 
 The advertised package is shown as 4 days / 3 nights for up to four guests, with two tour days and airport pickup. These details, all stops, and amenities remain subject to operator confirmation. The ambiguous `$1,398 (4PAX)` amount is intentionally not displayed.
 
