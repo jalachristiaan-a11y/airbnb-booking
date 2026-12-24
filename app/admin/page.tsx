@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Images, Save, UploadCloud, Eye, ExternalLink } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, FileText, Save, Eye, ExternalLink, PanelsTopLeft } from "lucide-react";
 import { useAdminData } from "./AdminShell";
 
 export default function AdminDashboardPage() {
-  const { content, refresh } = useAdminData();
+  const { content, landingImages, posts, refresh } = useAdminData();
   const [price, setPrice] = useState(content.price);
   const [description, setDescription] = useState(content.description);
   const [busy, setBusy] = useState(false);
@@ -33,11 +33,11 @@ export default function AdminDashboardPage() {
     </section>
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      <Link href="/admin/gallery" className="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md sm:p-6">
-        <div className="flex items-start justify-between"><span className="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-900"><Images className="size-5" /></span><ArrowUpRight className="size-5 text-stone-400 transition group-hover:text-blue-800" /></div>
-        <p className="mt-5 text-3xl font-semibold tracking-tight tabular-nums">{content.pictures.length}</p><p className="mt-1 text-sm font-semibold text-stone-800">Owner-uploaded photos</p><p className="mt-1 text-xs leading-5 text-stone-500">Manage the images visitors see on your website.</p>
+      <Link href="/admin/landing" className="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md sm:p-6">
+        <div className="flex items-start justify-between"><span className="grid size-11 place-items-center rounded-xl bg-blue-50 text-blue-900"><PanelsTopLeft className="size-5" /></span><ArrowUpRight className="size-5 text-stone-400 transition group-hover:text-blue-800" /></div>
+        <p className="mt-5 text-3xl font-semibold tracking-tight tabular-nums">{Object.values(landingImages).filter(Boolean).length}</p><p className="mt-1 text-sm font-semibold text-stone-800">Landing page photo spots</p><p className="mt-1 text-xs leading-5 text-stone-500">Replace or clear a specific photo shown to visitors.</p>
       </Link>
-      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6"><span className="grid size-11 place-items-center rounded-xl bg-amber-50 text-amber-800"><UploadCloud className="size-5" /></span><p className="mt-5 text-sm font-semibold text-stone-800">Gallery management</p><p className="mt-1 text-xs leading-5 text-stone-500">Upload new JPG, PNG or WebP images, or remove outdated photos.</p><Link href="/admin/gallery" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-900">Open gallery <ArrowUpRight className="size-4" /></Link></div>
+      <Link href="/admin/posts" className="group rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md sm:p-6"><div className="flex items-start justify-between"><span className="grid size-11 place-items-center rounded-xl bg-amber-50 text-amber-800"><FileText className="size-5" /></span><ArrowUpRight className="size-5 text-stone-400 transition group-hover:text-blue-800" /></div><p className="mt-5 text-3xl font-semibold tracking-tight tabular-nums">{posts.filter((post) => post.published).length}</p><p className="mt-1 text-sm font-semibold text-stone-800">Published updates</p><p className="mt-1 text-xs leading-5 text-stone-500">Write resort news and publish it on the landing page.</p></Link>
       <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:col-span-2 sm:p-6 xl:col-span-1"><span className="grid size-11 place-items-center rounded-xl bg-sky-50 text-sky-800"><Eye className="size-5" /></span><p className="mt-5 text-sm font-semibold text-stone-800">Public visitor experience</p><p className="mt-1 text-xs leading-5 text-stone-500">Visitors can browse without creating an account. Inquiries go directly to your Messenger.</p><a href="https://m.me/cskilen1998" target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-900">Open Messenger <ArrowUpRight className="size-4" /></a></div>
     </section>
 
