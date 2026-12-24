@@ -7,3 +7,33 @@ body {
   margin: 0;
   background: #fafaf9;
 }
+
+
+/* Network-aware first paint skeletons for public pages. */
+.public-skeleton { min-height:100vh; padding:24px clamp(16px,4vw,64px) 64px; background:#f8f5ed; }
+.skeleton-bar,.skeleton-block,.skeleton-circle { position:relative; overflow:hidden; background:#e6e9e8; }
+.skeleton-bar::after,.skeleton-block::after,.skeleton-circle::after { content:""; position:absolute; inset:0; transform:translateX(-100%); background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent); animation:skeleton-shimmer 1.35s ease-in-out infinite; }
+.skeleton-bar { height:14px; border-radius:8px; margin:12px 0; }
+.skeleton-block { min-height:180px; border-radius:14px; }
+.skeleton-circle { width:46px; height:46px; border-radius:50%; }
+.skeleton-nav { display:flex; align-items:center; gap:22px; margin:0 auto 48px; max-width:1500px; }
+.skeleton-hero { display:grid; grid-template-columns:1.05fr .95fr; gap:36px; max-width:1500px; margin:0 auto 54px; align-items:center; }
+.skeleton-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; max-width:1500px; margin:auto; }
+@keyframes skeleton-shimmer { 100% { transform:translateX(100%); } }
+@media(max-width:700px) { .skeleton-nav { margin-bottom:28px; } .skeleton-hero { grid-template-columns:1fr; gap:18px; } .skeleton-cards { grid-template-columns:1fr 1fr; gap:12px; } .skeleton-block { min-height:130px; } }
+@media(prefers-reduced-motion:reduce) { .skeleton-bar::after,.skeleton-block::after,.skeleton-circle::after { animation:none; } }
+
+/* Consistent, accessible confirmation before leaving the resort website. */
+.external-confirm-overlay { position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:20px; background:rgba(10,24,45,.58); backdrop-filter:blur(7px); }
+.external-confirm-overlay[hidden] { display:none; }
+.external-confirm-dialog { width:min(100%,460px); padding:30px; border:1px solid #dce4e8; border-radius:20px; background:#fff; color:#142b52; box-shadow:0 24px 80px rgba(7,24,48,.28); animation:external-dialog-in .22s ease-out both; }
+.external-confirm-icon { display:grid; place-items:center; width:46px; height:46px; margin-bottom:18px; border-radius:50%; background:#e6f1f5; color:#176b91; font-size:25px; }
+.external-confirm-kicker { margin:0 0 8px; color:#176b91; font-size:10px; font-weight:800; letter-spacing:.17em; text-transform:uppercase; }
+.external-confirm-dialog h2 { margin:0 0 10px; font:500 26px/1.15 Georgia,serif; }
+.external-confirm-dialog p:not(.external-confirm-kicker) { color:#64717c; font-size:14px; line-height:1.65; }
+.external-confirm-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.external-confirm-actions button { min-height:44px; padding:0 17px; border:1px solid #176b91; border-radius:5px; background:#176b91; color:white; font:700 12px system-ui,sans-serif; cursor:pointer; }
+.external-confirm-actions .external-stay { background:white; color:#142b52; border-color:#d8e0e5; }
+@keyframes external-dialog-in { from { opacity:0; transform:translateY(10px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media(max-width:520px) { .external-confirm-dialog { padding:24px 20px; } .external-confirm-actions { flex-direction:column-reverse; } .external-confirm-actions button { width:100%; } }
+@media(prefers-reduced-motion:reduce) { .external-confirm-dialog { animation:none; } }

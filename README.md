@@ -1,39 +1,69 @@
-# Bohol Royal Palm Airbnb and Tours
+# Bohol Royal Palm — Next.js owner-managed website
 
-## Owner dashboard (server required)
+## Backend services
+- Neon PostgreSQL stores administrator credentials (salted scrypt hash), resort content and gallery metadata.
+- Cloudinary stores the actual uploaded images.
+- Render hosts the Next.js application. The application does not depend on a Render disk for image or content persistence.
 
-Set up the single owner login by setting unique values for `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` in `.env` or `.env.local`; keep both values private. Start the app with `npm.cmd run dev` and open <http://localhost:3000>. Use the **Owner login** link in the landing page footer to open the dashboard. The landing page, dashboard, and API now run on the same Next.js server and origin; no separate preview server is needed. The dashboard has separate Gallery (`/admin/gallery`) and Inquiries (`/admin/inquiries`) pages, and stores content and inquiries in `data/` and uploaded pictures in `public/uploads/`.
+## 1. Install dependencies
 
-The landing page inquiry form submits customer details to `POST /api/inquiries`; the dashboard shows the inquiry and its contact information. The saved package price, description, and uploaded pictures are loaded onto the landing page. A static Netlify deployment alone cannot run this backend: production hosting needs a Node.js server and persistent storage for inquiry data and uploads.
+Node.js 22 or later is required. Run from the folder containing `package.json`:
 
-A resort and tours website built with HTML, CSS, and vanilla JavaScript, with a Next.js owner dashboard and inquiry backend.
-
-## Run locally
-
-From this folder, configure the admin credentials as described above, then run:
-
-```powershell
-npm.cmd run dev
+```bash
+npm install @neondatabase/serverless
+npm ci
 ```
 
-Open <http://localhost:3000>. The landing page, tours page, admin dashboard, and API all share this address.
+The first command updates `package.json` and `package-lock.json` with the Neon driver. Commit both files after local verification.
 
-## Website pages
+## 2. Configure `.env.local`
 
-- `index.html` contains the resort home page, package overview, accommodations, amenities, rates, gallery, and inquiry form.
-- `tours.html` contains sample Bohol destinations and clearly marked optional experiences.
-- `public/images/resort/` contains the property photos supplied by the owner.
+```env
+DATABASE_URL=your_pooled_neon_connection_string
+ADMIN_SESSION_SECRET=generate_a_random_secret_at_least_32_characters
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
 
-## Update before publishing
+Never commit `.env.local`. Keep the Neon pooled connection string and Cloudinary API secret private.
 
-Confirm the exact address, room capacity and details, amenities, tour itinerary, airport pickup conditions, current rates, and availability with the operator. The phone and Facebook links are set to the contact details supplied by the owner. The inquiry form saves inquiries for the owner to review; it does not reserve anything automatically.
+## 3. Create database tables
 
-The advertised package is shown as 4 days / 3 nights for up to four guests, with two tour days and airport pickup. These details, all stops, and amenities remain subject to operator confirmation. The ambiguous `$1,398 (4PAX)` amount is intentionally not displayed.
+Open your Neon project → SQL Editor. Paste and run the complete contents of `db/schema.sql` once. This creates `admins`, `site_content`, `gallery_images`, `site_settings`, `packages`, and `activity_logs`.
 
-## Photos and attribution
+## 4. Create the owner's account (administrator only)
 
-The property images in `public/images/resort/` came from the user-provided photos and represent the property. The destination photos on `tours.html` are temporary external references from Wikimedia Commons. Photo credits, license links, and source links appear on their respective cards. Keep those credits while the references remain; replace them with approved images and updated credits if the photos change.
+Temporarily add these values to `.env.local`:
 
-## Static-only hosting
+```env
+ADMIN_USERNAME=owner_username
+ADMIN_EMAIL=owner@example.com
+ADMIN_PASSWORD=a-unique-password-at-least-12-characters
+```
 
-The HTML pages and `public/` directory can be hosted statically, but static-only hosting will not run the admin dashboard, save inquiries, or persist uploaded pictures. To keep those features connected, deploy the app to a Node.js host with persistent storage for `data/` and `public/uploads/`.
+Run:
+
+```bash
+npm run db:setup
+```
+
+The script creates an account only if no admin exists. It stores a salted scrypt hash, not the plaintext password. After success, remove `ADMIN_PASSWORD` from `.env.local`; keep the session secret. Give the owner the username and password privately. Public registration is disabled.
+
+## 5. Run locally
+
+```bash
+npm run dev
+```
+
+Owner portal is available through the homepage footer.
+
+## 6. Deploy
+
+Connect the feature branch to Render. Add `DATABASE_URL`, `ADMIN_SESSION_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` as Render environment variables. Do not set `ADMIN_PASSWORD` in production after provisioning.
+
+## Notes
+- Content edits are saved to Neon and do not require redeployment.
+- Uploaded images are sent server-side to Cloudinary and their URLs/public IDs are stored in Neon.
+- Existing locally stored JSON content and uploaded images are not automatically migrated. Export/migrate them before switching production traffic if they contain owner data.
+- The free plans have quotas and may sleep or throttle.
