@@ -50,7 +50,17 @@ npm run db:setup
 
 The script creates an account only if no admin exists. It stores a salted scrypt hash, not the plaintext password. After success, remove `ADMIN_PASSWORD` from `.env.local`; keep the session secret. Give the owner the username and password privately. Public registration is disabled.
 
-## 5. Run locally
+## 5. Manage the live website
+
+Sign in at `/owner-portal`. The sidebar includes:
+- **Landing page** — replace or clear the photos assigned to specific sections; unassigned gallery uploads do not change the page.
+- **Posts** — save drafts or publish updates on the landing page.
+- **Gallery** — manage reusable uploaded images. Images currently used by the landing page or a post must be replaced or cleared before deletion.
+- **Settings** — update the Messenger and Facebook links shown on the landing page.
+
+The existing `site_settings` table stores these editable settings and posts, so no additional database migration is needed when the schema above has already been applied.
+
+## 6. Run locally
 
 ```bash
 npm run dev
@@ -58,7 +68,7 @@ npm run dev
 
 Owner portal is available through the homepage footer.
 
-## 6. Deploy
+## 7. Deploy
 
 Connect the feature branch to Render. Add `DATABASE_URL`, `ADMIN_SESSION_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` as Render environment variables. Do not set `ADMIN_PASSWORD` in production after provisioning.
 

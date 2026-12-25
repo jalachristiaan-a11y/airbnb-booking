@@ -237,7 +237,7 @@
             rgba(16, 48, 92, 0.52) 47%,
             rgba(16, 48, 92, 0.12) 100%
           ),
-          url("/images/resort/house-exterior.jpg") center 54% / cover;
+          var(--hero-image, url("/images/resort/house-exterior.jpg")) center 54% / cover;
         transform: scale(1.01);
       }
       .hero .wrap {
@@ -977,6 +977,7 @@
           ><img
             class="brand-logo"
             src="/images/royal-palms-inn-logo.jpg"
+            data-site-image="logo"
             alt="Royal Palms Inn Travel & Tours logo"
           /><span>Bohol Royal Palm<small>Airbnb and Tours</small></span></a
         >
@@ -1009,10 +1010,12 @@
             </div>
           </div>
           <a href="#amenities">Amenities</a><a href="#gallery">Gallery</a
+          ><a href="#posts">Updates</a
           ><a href="#contact">Contact</a>
           <a
             class="button"
             href="https://m.me/cskilen1998"
+            data-site-setting="messenger"
             target="_blank"
             rel="noopener noreferrer"
             >Inquire now</a
@@ -1021,7 +1024,7 @@
       </div>
     </header>
     <main>
-      <section class="hero" id="home">
+      <section class="hero" id="home" data-site-image="hero">
         <div class="wrap hero-content">
           <p class="eyebrow">Your Bohol island escape</p>
           <h1>Slow down.<br />Stay a little longer.</h1>
@@ -1036,6 +1039,7 @@
             ><a
               class="button ghost"
               href="https://m.me/cskilen1998"
+              data-site-setting="messenger"
               target="_blank"
               rel="noopener noreferrer"
               >Message the owner</a
@@ -1055,6 +1059,7 @@
             <a
               class="text-link"
               href="https://m.me/cskilen1998"
+              data-site-setting="messenger"
               target="_blank"
               rel="noopener noreferrer"
               >Message us about your stay →</a
@@ -1063,6 +1068,7 @@
           <div class="about-photo">
             <img
               src="/images/resort/house-entry.jpg"
+              data-site-image="about"
               alt="Front entrance of the resort house"
             />
           </div>
@@ -1171,6 +1177,7 @@
             <article class="card">
               <img
                 src="/images/resort/bunk-bedroom.jpg"
+                data-site-image="family-bedroom"
                 alt="Bunk beds in a guest bedroom"
               />
               <div class="card-body">
@@ -1184,6 +1191,7 @@
             <article class="card">
               <img
                 src="/images/resort/kitchenette.jpg"
+                data-site-image="kitchenette"
                 alt="Kitchenette with sink, microwave and refrigerator"
               />
               <div class="card-body">
@@ -1197,6 +1205,7 @@
             <article class="card">
               <img
                 src="/images/resort/dining-room.jpg"
+                data-site-image="dining-area"
                 alt="Dining table in the shared dining area"
               />
               <div class="card-body">
@@ -1226,6 +1235,7 @@
           <div class="about-photo">
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/f/f6/Chocolate_Hills_of_Bohol.jpg"
+              data-site-image="tours-preview"
               alt="Chocolate Hills in Bohol"
               loading="lazy"
             />
@@ -1338,6 +1348,7 @@
           <div class="rate-photo">
             <img
               src="/images/resort/bunk-bedroom.jpg"
+              data-site-image="rates"
               alt="Bedroom at Bohol Royal Palm Airbnb and Tours"
             />
           </div>
@@ -1351,6 +1362,7 @@
             <a
               class="button"
               href="https://m.me/cskilen1998"
+              data-site-setting="messenger"
               target="_blank"
               rel="noopener noreferrer"
               >Ask about rates</a
@@ -1370,38 +1382,47 @@
           <div class="gallery">
             <img
               src="/images/resort/house-exterior.jpg"
+              data-site-image="gallery-1"
               alt="Resort house exterior in the afternoon"
               loading="lazy"
             /><img
               src="/images/resort/poolside-pavilion.png"
+              data-site-image="gallery-2"
               alt="Swimming pool beside the covered pavilion"
               loading="lazy"
             /><img
               src="/images/resort/house-entry.jpg"
+              data-site-image="gallery-3"
               alt="Front entry of the resort house"
               loading="lazy"
             /><img
               src="/images/resort/poolside-garden.png"
+              data-site-image="gallery-4"
               alt="Swimming pool and surrounding palms"
               loading="lazy"
             /><img
               src="/images/resort/kitchenette.jpg"
+              data-site-image="gallery-5"
               alt="Kitchenette"
               loading="lazy"
             /><img
               src="/images/resort/bunk-bedroom.jpg"
+              data-site-image="gallery-6"
               alt="Bunk beds in a bedroom"
               loading="lazy"
             /><img
               src="/images/resort/dining-area.jpg"
+              data-site-image="gallery-7"
               alt="Dining table and chairs"
               loading="lazy"
             /><img
               src="/images/resort/poolside-pool.png"
+              data-site-image="gallery-8"
               alt="Swimming pool and pavilion"
               loading="lazy"
             /><img
               src="/images/resort/dining-room.jpg"
+              data-site-image="gallery-9"
               alt="Dining area with kitchenette"
               loading="lazy"
             />
@@ -1431,6 +1452,7 @@
                   <strong>Facebook profile</strong
                   ><a
                     href="https://www.facebook.com/cskilen1998"
+                    data-site-setting="facebook"
                     target="_blank"
                     rel="noopener noreferrer"
                     >Visit the owner's Facebook profile</a
@@ -1449,6 +1471,7 @@
                   <strong>Facebook Messenger</strong
                   ><a
                     href="https://m.me/cskilen1998"
+                    data-site-setting="messenger"
                     target="_blank"
                     rel="noopener noreferrer"
                     >Message the resort owner</a
@@ -1469,6 +1492,7 @@
             <a
               class="button"
               href="https://m.me/cskilen1998"
+              data-site-setting="messenger"
               target="_blank"
               rel="noopener noreferrer"
               >Inquire now on Messenger ↗</a
@@ -1532,22 +1556,67 @@
         .then((response) => (response.ok ? response.json() : null))
         .then((content) => {
           if (!content) return;
-          if (content.price)
-            document.querySelector("[data-admin-price]").textContent =
-              content.price;
-          if (content.description)
-            document.querySelector("[data-admin-description]").textContent =
-              content.description;
-          if (Array.isArray(content.pictures) && content.pictures.length) {
-            const gallery = document.querySelector(".gallery");
-            gallery.replaceChildren();
-            content.pictures.forEach((src) => {
-              const img = document.createElement("img");
-              img.src = src;
-              img.alt = "Bohol Royal Palm resort photo";
-              img.loading = "lazy";
-              gallery.append(img);
+          if (typeof content.price === "string")
+            document.querySelector("[data-admin-price]").textContent = content.price;
+          if (typeof content.description === "string")
+            document.querySelector("[data-admin-description]").textContent = content.description;
+          if (content.landingImages) {
+            const hero = document.querySelector("[data-site-image='hero']");
+            hero.style.setProperty("--hero-image", content.landingImages.hero ? `url("${content.landingImages.hero.replace(/"/g, "%22")}")` : "none");
+            document.querySelectorAll("img[data-site-image]").forEach((img) => {
+              const src = content.landingImages[img.dataset.siteImage];
+              if (typeof src !== "string") return;
+              img.hidden = !src;
+              if (src) img.src = src;
             });
+          }
+          if (content.settings)
+            document.querySelectorAll("[data-site-setting]").forEach((link) => {
+              const href = content.settings[link.dataset.siteSetting === "facebook" ? "facebookUrl" : "messengerUrl"];
+              if (href) link.href = href;
+            });
+          const posts = Array.isArray(content.posts) ? content.posts : [];
+          const postsLink = document.querySelector('.links a[href="#posts"]');
+          if (postsLink) postsLink.style.display = posts.length ? "" : "none";
+          if (posts.length) {
+            const section = document.createElement("section");
+            section.className = "section white";
+            section.id = "posts";
+            const wrap = document.createElement("div");
+            wrap.className = "wrap";
+            const heading = document.createElement("div");
+            heading.className = "section-head center";
+            const title = document.createElement("h2");
+            title.textContent = "News & updates";
+            heading.append(title);
+            const cards = document.createElement("div");
+            cards.className = "cards";
+            posts.forEach((post) => {
+              const card = document.createElement("article");
+              card.className = "card";
+              if (post.image) {
+                const image = document.createElement("img");
+                image.src = post.image;
+                image.alt = "";
+                image.loading = "lazy";
+                card.append(image);
+              }
+              const body = document.createElement("div");
+              body.className = "card-body";
+              const postTitle = document.createElement("h3");
+              postTitle.textContent = post.title;
+              body.append(postTitle);
+              [post.excerpt, post.body].filter(Boolean).forEach((text) => {
+                const paragraph = document.createElement("p");
+                paragraph.textContent = text;
+                body.append(paragraph);
+              });
+              card.append(body);
+              cards.append(card);
+            });
+            wrap.append(heading, cards);
+            section.append(wrap);
+            document.querySelector("#contact").before(section);
           }
         })
         .catch(() => {});

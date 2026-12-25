@@ -1,8 +1,73 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { SiteContent } from "@/lib/types";
+import type { LandingImages, SiteContent, SitePost, SiteSettings } from "@/lib/types";
 import { installExternalLinkConfirmation } from "./external-links";
+
+type PublicSiteContent = SiteContent & {
+  landingImages?: LandingImages;
+  posts?: SitePost[];
+  settings?: SiteSettings;
+};
+
+function renderPosts(root: HTMLElement, posts: SitePost[]) {
+  const navLink = root.querySelector<HTMLAnchorElement>('.links a[href="#posts"]');
+  if (navLink) navLink.style.display = posts.length ? "" : "none";
+  if (!posts.length) return;
+
+  const section = document.createElement("section");
+  section.className = "section white";
+  section.id = "posts";
+  const wrap = document.createElement("div");
+  wrap.className = "wrap";
+  const heading = document.createElement("div");
+  heading.className = "section-head center";
+  const kicker = document.createElement("p");
+  kicker.className = "kicker";
+  kicker.textContent = "From the resort";
+  const title = document.createElement("h2");
+  title.textContent = "News & updates";
+  heading.append(kicker, title);
+  const cards = document.createElement("div");
+  cards.className = "cards";
+
+  posts.forEach((post) => {
+    const card = document.createElement("article");
+    card.className = "card is-visible";
+    if (post.image) {
+      const image = document.createElement("img");
+      image.src = post.image;
+      image.alt = "";
+      image.loading = "lazy";
+      card.append(image);
+    }
+    const body = document.createElement("div");
+    body.className = "card-body";
+    const postTitle = document.createElement("h3");
+    postTitle.textContent = post.title;
+    body.append(postTitle);
+    if (post.excerpt) {
+      const excerpt = document.createElement("p");
+      excerpt.textContent = post.excerpt;
+      body.append(excerpt);
+    }
+    if (post.body) {
+      const details = document.createElement("p");
+      details.textContent = post.body;
+      body.append(details);
+    }
+    const date = document.createElement("p");
+    date.className = "meta";
+    date.textContent = new Date(post.updatedAt).toLocaleDateString();
+    body.append(date);
+    card.append(body);
+    cards.append(card);
+  });
+  wrap.append(heading, cards);
+  section.append(wrap);
+  const contact = root.querySelector("#contact");
+  if (contact?.parentElement) contact.parentElement.insertBefore(section, contact);
+}
 
 function connectionSkeletonDelay() {
   const connection = (navigator as Navigator & { connection?: { effectiveType?: string; saveData?: boolean } }).connection;
@@ -79,25 +144,38 @@ export default function LandingExperience({ markup }: { markup: string }) {
     else revealTargets.forEach((node) => node.classList.add("is-visible"));
 
     const loadContent = fetch("/api/content", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() as Promise<SiteContent> : null)
+      .then((response) => response.ok ? response.json() as Promise<PublicSiteContent> : null)
       .then((content) => {
         if (!active || !content) return;
-        if (content.price) {
+        if (typeof content.price === "string") {
           const price = element.querySelector<HTMLElement>("[data-admin-price]");
           if (price) price.textContent = content.price;
         }
-        if (content.description) {
+        if (typeof content.description === "string") {
           const description = element.querySelector<HTMLElement>("[data-admin-description]");
           if (description) description.textContent = content.description;
         }
-        if (Array.isArray(content.pictures) && content.pictures.length) {
-          const gallery = element.querySelector<HTMLElement>(".gallery");
-          if (gallery) gallery.replaceChildren(...content.pictures.map((src) => {
-            const img = document.createElement("img");
-            img.src = src; img.alt = "Bohol Royal Palm resort photo"; img.loading = "lazy";
-            return img;
-          }));
+        const landingImages = content.landingImages;
+        if (landingImages) {
+          element.querySelector<HTMLElement>("[data-site-image='hero']")?.style.setProperty(
+            "--hero-image",
+            landingImages.hero ? `url("${landingImages.hero.replace(/"/g, "%22")}")` : "none",
+          );
+          element.querySelectorAll<HTMLImageElement>("img[data-site-image]").forEach((image) => {
+            const key = image.dataset.siteImage as keyof LandingImages | undefined;
+            if (!key || !Object.prototype.hasOwnProperty.call(landingImages, key)) return;
+            const source = landingImages[key];
+            image.hidden = !source;
+            if (source) image.src = source;
+          });
         }
+        const settings = content.settings;
+        if (settings) element.querySelectorAll<HTMLAnchorElement>("[data-site-setting]").forEach((link) => {
+          const setting = link.dataset.siteSetting;
+          if (setting === "messenger") link.href = settings.messengerUrl;
+          if (setting === "facebook") link.href = settings.facebookUrl;
+        });
+        renderPosts(element, content.posts ?? []);
       })
       .catch(() => {});
 

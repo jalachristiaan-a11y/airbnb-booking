@@ -1,7 +1,7 @@
 import { createHmac, randomBytes, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { sql } from "@/lib/db";
-import type { SiteContent } from "@/lib/types";
+import { DEFAULT_LANDING_IMAGES, DEFAULT_SITE_SETTINGS, LANDING_IMAGE_SLOTS, type LandingImages, type SiteContent, type SitePost, type SiteSettings } from "@/lib/types";
 const scrypt = promisify(scryptCallback);
 type AdminRow = { id: number; username: string; salt: string; password_hash: string };
 export async function configured() { const rows = await sql`SELECT id FROM admins LIMIT 1`; return rows.length > 0; }
@@ -43,3 +43,66 @@ export async function findGalleryImage(secureUrl: string) {
   return rows[0] as {public_id:string;secure_url:string}|undefined;
 }
 export async function deleteGalleryImage(secureUrl: string) { await sql`DELETE FROM gallery_images WHERE secure_url=${secureUrl}`; }
+
+async function getSetting(key: string): Promise<unknown> {
+  const rows = await sql`SELECT value FROM site_settings WHERE key=${key} LIMIT 1`;
+  return rows[0]?.value;
+}
+
+async function saveSetting(key: string, value: unknown) {
+  await sql`INSERT INTO site_settings (key,value) VALUES (${key},${JSON.stringify(value)}::jsonb) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value, updated_at=NOW()`;
+}
+
+export async function getLandingImages(legacyPictures: string[] = []): Promise<LandingImages> {
+  const stored = await getSetting("landing_images");
+  if (stored && typeof stored === "object" && !Array.isArray(stored)) {
+    const images = { ...DEFAULT_LANDING_IMAGES };
+    for (const { key } of LANDING_IMAGE_SLOTS) {
+      const value = (stored as Record<string, unknown>)[key];
+      if (typeof value === "string") images[key] = value;
+    }
+    return images;
+  }
+  const images = { ...DEFAULT_LANDING_IMAGES };
+  if (legacyPictures.length) {
+    LANDING_IMAGE_SLOTS.filter(({ key }) => key.startsWith("gallery-")).forEach(({ key }, index) => {
+      images[key] = legacyPictures[index] ?? "";
+    });
+  }
+  return images;
+}
+
+export async function saveLandingImages(images: LandingImages) {
+  await saveSetting("landing_images", images);
+}
+
+export async function getPosts(): Promise<SitePost[]> {
+  const stored = await getSetting("owner_posts");
+  if (!Array.isArray(stored)) return [];
+  return stored.filter((post): post is SitePost => {
+    if (!post || typeof post !== "object") return false;
+    const value = post as Partial<SitePost>;
+    return typeof value.id === "string" && typeof value.title === "string" &&
+      typeof value.excerpt === "string" && typeof value.body === "string" &&
+      typeof value.image === "string" && typeof value.published === "boolean" &&
+      typeof value.updatedAt === "string";
+  });
+}
+
+export async function savePosts(posts: SitePost[]) {
+  await saveSetting("owner_posts", posts);
+}
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  const stored = await getSetting("site_settings");
+  if (!stored || typeof stored !== "object" || Array.isArray(stored)) return DEFAULT_SITE_SETTINGS;
+  const value = stored as Partial<SiteSettings>;
+  return {
+    messengerUrl: typeof value.messengerUrl === "string" ? value.messengerUrl : DEFAULT_SITE_SETTINGS.messengerUrl,
+    facebookUrl: typeof value.facebookUrl === "string" ? value.facebookUrl : DEFAULT_SITE_SETTINGS.facebookUrl,
+  };
+}
+
+export async function saveSiteSettings(settings: SiteSettings) {
+  await saveSetting("site_settings", settings);
+}

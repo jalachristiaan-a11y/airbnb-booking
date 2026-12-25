@@ -3,12 +3,18 @@
 import { createContext, useCallback, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, CircleUserRound, Images, LayoutDashboard, LoaderCircle, LogOut } from "lucide-react";
-import type { SiteContent } from "@/lib/types";
+import { ArrowLeft, CircleUserRound, FileText, Images, LayoutDashboard, LoaderCircle, LogOut, PanelsTopLeft, Settings as SettingsIcon } from "lucide-react";
+import { DEFAULT_LANDING_IMAGES, DEFAULT_SITE_SETTINGS, type LandingImages, type SiteContent, type SitePost, type SiteSettings } from "@/lib/types";
 
 type AdminData = {
   content: SiteContent;
   setContent: (content: SiteContent) => void;
+  landingImages: LandingImages;
+  setLandingImages: (images: LandingImages) => void;
+  posts: SitePost[];
+  setPosts: (posts: SitePost[]) => void;
+  settings: SiteSettings;
+  setSettings: (settings: SiteSettings) => void;
   refresh: () => Promise<void>;
 };
 const AdminDataContext = createContext<AdminData | null>(null);
@@ -19,7 +25,10 @@ export function useAdminData() {
 }
 const navigation = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/landing", label: "Landing page", icon: PanelsTopLeft },
+  { href: "/admin/posts", label: "Posts", icon: FileText },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
+  { href: "/admin/settings", label: "Settings", icon: SettingsIcon },
 ];
 
 export default function AdminShell({ children }: { children: ReactNode }) {
@@ -29,6 +38,9 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const [email, setEmail] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [content, setContent] = useState<SiteContent>({ price: "", description: "", pictures: [] });
+  const [landingImages, setLandingImages] = useState<LandingImages>(DEFAULT_LANDING_IMAGES);
+  const [posts, setPosts] = useState<SitePost[]>([]);
+  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
   const [loggedIn, setLoggedIn] = useState(false);
   const [checking, setChecking] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -42,8 +54,11 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     const response = await fetch("/api/admin", { cache: "no-store" });
     if (response.status === 401) { setLoggedIn(false); return; }
     if (!response.ok) throw new Error("Could not load the owner portal. Please try again.");
-    const data = (await response.json()) as { content: SiteContent };
+    const data = (await response.json()) as { content: SiteContent; landingImages: LandingImages; posts: SitePost[]; settings: SiteSettings };
     setContent(data.content);
+    setLandingImages(data.landingImages);
+    setPosts(data.posts);
+    setSettings(data.settings);
     setLoggedIn(true);
   }, []);
 
@@ -102,8 +117,8 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     </main>
   );
 
-  const title = pathname === "/admin/gallery" ? "Gallery management" : "Owner dashboard";
-  const data: AdminData = { content, setContent, refresh };
+  const title = navigation.find((item) => item.href === pathname)?.label ?? "Owner dashboard";
+  const data: AdminData = { content, setContent, landingImages, setLandingImages, posts, setPosts, settings, setSettings, refresh };
   return <AdminDataContext.Provider value={data}>
     <div className="min-h-screen bg-stone-50 text-stone-900">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col bg-blue-950 text-white lg:flex"><div className="flex h-28 items-center gap-3 border-b border-white/10 px-6"><img src="/images/royal-palms-inn-logo.jpg" alt="Royal Palms Inn logo" className="size-12 shrink-0 rounded-full object-contain" /><div><p className="font-serif text-sm font-semibold tracking-wide">BOHOL ROYAL PALM</p><p className="mt-1 text-[9px] uppercase tracking-[.22em] text-amber-200">Airbnb &amp; Tours</p></div></div><p className="px-6 pb-3 pt-7 text-[10px] font-semibold uppercase tracking-[.2em] text-cyan-300">Private owner portal</p><nav className="space-y-1 px-3" aria-label="Owner portal">{navigation.map((item) => { const active = item.href === "/admin" ? pathname === item.href || pathname === "/owner-portal" : pathname.startsWith(item.href); const Icon = item.icon; return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition ${active ? "bg-white/10 font-semibold text-white" : "text-cyan-100/80 hover:bg-white/5 hover:text-white"}`}><Icon className="size-5" aria-hidden="true" />{item.label}</Link>; })}</nav><div className="mt-auto border-t border-white/10 p-4"><div className="flex items-center gap-3 px-2 py-3"><CircleUserRound className="size-9 shrink-0 text-cyan-200" aria-hidden="true" /><div><p className="text-sm font-medium">Resort Owner</p><p className="text-xs text-cyan-200/75">Owner account</p></div></div><button onClick={() => void handleLogout()} className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-cyan-100/80 transition hover:bg-white/5 hover:text-white"><LogOut className="size-5" aria-hidden="true" />Log out</button></div></aside>

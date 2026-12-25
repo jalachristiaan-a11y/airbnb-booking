@@ -54,7 +54,7 @@ export default function GalleryPage() {
   return (
     <div className="space-y-6">
       <section className="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
-        <div><p className="text-sm text-stone-500">Manage the photos shown on your landing page.</p><h2 className="mt-1 text-xl font-semibold">{content.pictures.length} uploaded {content.pictures.length === 1 ? "photo" : "photos"}</h2></div>
+        <div><p className="text-sm text-stone-500">Reusable photo library. Assign a photo to a specific landing-page spot from Landing page.</p><h2 className="mt-1 text-xl font-semibold">{content.pictures.length} uploaded {content.pictures.length === 1 ? "photo" : "photos"}</h2></div>
         <label className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-900 ${busy ? "pointer-events-none opacity-60" : ""}`}><ImagePlus className="size-4" aria-hidden="true" />{busy ? "Please wait..." : "Upload photo"}<input className="sr-only" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={(event) => { void upload(event.target.files?.[0]); event.currentTarget.value = ""; }} /></label>
       </section>
 
