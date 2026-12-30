@@ -32,6 +32,7 @@ export function installExternalLinkConfirmation(root: HTMLElement) {
     if (!anchor || !root.contains(anchor)) return;
     const url = new URL(anchor.href, window.location.href);
     if (!/^https?:$/.test(url.protocol) || url.origin === window.location.origin) return;
+    if (url.hostname === 'www.facebook.com' && /^\/messages\/e2ee\/t\/\d+\/?$/.test(url.pathname)) return;
     event.preventDefault();
     pendingUrl = url.href;
     pendingLabel = url.hostname;
