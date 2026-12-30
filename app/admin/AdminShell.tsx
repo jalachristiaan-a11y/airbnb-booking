@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, CircleUserRound, Images, LayoutDashboard, LoaderCircle, LogOut, Mail, Menu, PanelsTopLeft, X } from "lucide-react";
+import { ArrowLeft, CircleUserRound, Images, LayoutDashboard, LogOut, Mail, Menu, PanelsTopLeft, X } from "lucide-react";
 import type { Inquiry } from "@/lib/admin";
 import type { SiteContent } from "@/lib/types";
 
@@ -106,7 +106,30 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not log out."); }
   }
 
-  if (checking) return <main className="grid min-h-screen place-items-center bg-stone-50 text-blue-950"><LoaderCircle className="size-8 animate-spin" aria-label="Loading owner portal" /></main>;
+  if (checking) return (
+    <main aria-busy="true" aria-label="Loading owner portal" className="min-h-screen bg-stone-50 text-stone-900">
+      <span className="sr-only" role="status">Loading owner portal…</span>
+      <div className="flex min-h-screen animate-pulse">
+        <aside className="hidden w-64 shrink-0 border-r border-stone-200 bg-white p-6 md:block">
+          <div className="mb-10 h-8 w-36 rounded-lg bg-stone-200" />
+          <div className="space-y-3">
+            {[0, 1, 2, 3].map((item) => <div key={item} className="h-11 rounded-lg bg-stone-100" />)}
+          </div>
+        </aside>
+        <section className="mx-auto w-full max-w-7xl p-5 sm:p-8 lg:p-10">
+          <div className="mb-8 flex items-center justify-between border-b border-stone-200 pb-5">
+            <div className="h-7 w-40 rounded bg-stone-200" />
+            <div className="h-9 w-24 rounded-lg bg-stone-200" />
+          </div>
+          <div className="mb-8 h-48 rounded-2xl bg-blue-950/10 sm:h-56" />
+          <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {[0, 1, 2, 3].map((item) => <div key={item} className="h-32 rounded-2xl border border-stone-200 bg-white" />)}
+          </div>
+          <div className="h-64 rounded-2xl border border-stone-200 bg-white" />
+        </section>
+      </div>
+    </main>
+  );
   if (!loggedIn) return (
     <main className="grid min-h-screen place-items-center bg-stone-50 px-4 py-10 text-stone-900">
       <div className="w-full max-w-md">
