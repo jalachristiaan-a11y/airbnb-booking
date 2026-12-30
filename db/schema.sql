@@ -14,6 +14,12 @@ CREATE TABLE IF NOT EXISTS gallery_images (
   position INTEGER NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS gallery_images_position_idx ON gallery_images(position, id);
+CREATE TABLE IF NOT EXISTS inquiries (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT '',
+  message TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'read', 'contacted'))
+);
+CREATE INDEX IF NOT EXISTS inquiries_created_at_idx ON inquiries(created_at DESC);
 CREATE TABLE IF NOT EXISTS site_settings (
   key TEXT PRIMARY KEY, value JSONB NOT NULL DEFAULT '{}'::jsonb, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

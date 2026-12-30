@@ -2,15 +2,17 @@
 
 ## Owner dashboard (server required)
 
-Set up the single owner login by setting unique values for `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` in `.env` or `.env.local`; keep both values private. Start the app with `npm.cmd run dev` and open <http://localhost:3000>. Use the **Owner login** link in the landing page footer to open the dashboard. The landing page, dashboard, and API now run on the same Next.js server and origin; no separate preview server is needed. The dashboard has separate Gallery (`/admin/gallery`) and Inquiries (`/admin/inquiries`) pages, and stores content and inquiries in `data/` and uploaded pictures in `public/uploads/`.
+The landing page, owner dashboard, and API run on the same Next.js server. The database uses Neon; gallery uploads use Cloudinary. Copy `.env.example` to `.env.local` and set `DATABASE_URL`, a private `ADMIN_SESSION_SECRET` of at least 32 characters, and the Cloudinary credentials. Run the SQL in `db/schema.sql` against the Neon database before starting the app.
 
-The landing page inquiry form submits customer details to `POST /api/inquiries`; the dashboard shows the inquiry and its contact information. The saved package price, description, and uploaded pictures are loaded onto the landing page. A static Netlify deployment alone cannot run this backend: production hosting needs a Node.js server and persistent storage for inquiry data and uploads.
+To provision the first owner login, set `ADMIN_USERNAME`, `ADMIN_EMAIL`, and a unique `ADMIN_PASSWORD` of at least 12 characters in `.env.local`, then run `npm.cmd run db:setup`. The command creates one owner account and refuses to add another. Remove `ADMIN_PASSWORD` from `.env.local` after setup; keep the session secret stable and private.
+
+Install dependencies with `npm.cmd ci`, then run `npm.cmd run dev` and open <http://localhost:3000>. The landing page inquiry form saves messages to Neon; the owner dashboard includes the website editor, gallery, and inquiries. Production hosting must provide the database and Cloudinary environment variables.
 
 A resort and tours website built with HTML, CSS, and vanilla JavaScript, with a Next.js owner dashboard and inquiry backend.
 
 ## Run locally
 
-From this folder, configure the admin credentials as described above, then run:
+From this folder, configure `.env.local` as described above, run the schema and owner setup once, then start the app:
 
 ```powershell
 npm.cmd run dev
@@ -36,4 +38,4 @@ The property images in `public/images/resort/` came from the user-provided photo
 
 ## Static-only hosting
 
-The HTML pages and `public/` directory can be hosted statically, but static-only hosting will not run the admin dashboard, save inquiries, or persist uploaded pictures. To keep those features connected, deploy the app to a Node.js host with persistent storage for `data/` and `public/uploads/`.
+Static-only hosting will not run the admin dashboard, save inquiries, or upload images. Deploy the app to a Node.js host and configure the Neon and Cloudinary environment variables to use those features.

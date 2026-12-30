@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getContent, getLandingPageContent, saveLandingPageContent, setContent, validSession } from "@/lib/admin";
+import { getContent, getInquiries, getLandingPageContent, saveLandingPageContent, setContent, updateInquiry, validSession } from "@/lib/admin";
 import { LANDING_IMAGE_SLOTS, type LandingPageContent } from "@/lib/types";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,13 +8,16 @@ async function authorized(request: NextRequest) {
 }
 export async function GET(request: NextRequest) {
   if (!(await authorized(request))) return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: { "Cache-Control": "no-store" } });
-  const [content, landingPageContent] = await Promise.all([getContent(), getLandingPageContent()]);
-  return NextResponse.json({ content, landingPageContent }, { headers: { "Cache-Control": "no-store" } });
+  const [content, inquiries, landingPageContent] = await Promise.all([getContent(), getInquiries(), getLandingPageContent()]);
+  return NextResponse.json({ content, inquiries, landingPageContent }, { headers: { "Cache-Control": "no-store" } });
 }
 export async function PATCH(request: NextRequest) {
   if (!(await authorized(request))) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object") return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  if (body.type === "status" && typeof body.id === "string" && ["new", "read", "contacted"].includes(body.status)) {
+    return await updateInquiry(body.id, body.status) ? NextResponse.json({ ok: true }) : NextResponse.json({ error: "Inquiry not found." }, { status: 404 });
+  }
   if (body.type === "landingPageContent") {
     const landingPageContent = validateLandingPageContent(body.landingPageContent);
     if (!landingPageContent) return NextResponse.json({ error: "Some landing page edits are invalid. Review the fields and try again." }, { status: 400 });

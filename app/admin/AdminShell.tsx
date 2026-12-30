@@ -3,12 +3,15 @@
 import { createContext, useCallback, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, CircleUserRound, Images, LayoutDashboard, LoaderCircle, LogOut, Menu, PanelsTopLeft, X } from "lucide-react";
+import { ArrowLeft, CircleUserRound, Images, LayoutDashboard, LoaderCircle, LogOut, Mail, Menu, PanelsTopLeft, X } from "lucide-react";
+import type { Inquiry } from "@/lib/admin";
 import type { SiteContent } from "@/lib/types";
 
 type AdminData = {
   content: SiteContent;
   setContent: (content: SiteContent) => void;
+  inquiries: Inquiry[];
+  setInquiries: (inquiries: Inquiry[]) => void;
   refresh: () => Promise<void>;
 };
 const AdminDataContext = createContext<AdminData | null>(null);
@@ -21,6 +24,7 @@ const navigation = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/editor", label: "Website editor", icon: PanelsTopLeft },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
+  { href: "/admin/inquiries", label: "Inquiries", icon: Mail },
 ];
 
 function isNavigationActive(pathname: string, href: string) {
@@ -34,6 +38,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const [email, setEmail] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [content, setContent] = useState<SiteContent>({ price: "", description: "", pictures: [] });
+  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [loggedIn, setLoggedIn] = useState(false);
   const [checking, setChecking] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -48,8 +53,9 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     const response = await fetch("/api/admin", { cache: "no-store" });
     if (response.status === 401) { setLoggedIn(false); return; }
     if (!response.ok) throw new Error("Could not load the owner portal. Please try again.");
-    const data = (await response.json()) as { content: SiteContent };
+    const data = (await response.json()) as { content: SiteContent; inquiries: Inquiry[] };
     setContent(data.content);
+    setInquiries(data.inquiries);
     setLoggedIn(true);
   }, []);
 
@@ -112,8 +118,8 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     </main>
   );
 
-  const title = pathname === "/admin/gallery" ? "Gallery management" : pathname === "/admin/editor" ? "Website editor" : "Owner dashboard";
-  const data: AdminData = { content, setContent, refresh };
+  const title = pathname === "/admin/gallery" ? "Gallery management" : pathname === "/admin/editor" ? "Website editor" : pathname === "/admin/inquiries" ? "Inquiries" : "Owner dashboard";
+  const data: AdminData = { content, setContent, inquiries, setInquiries, refresh };
   const isEditor = pathname === "/admin/editor";
   return <AdminDataContext.Provider value={data}>
     <div className="min-h-screen bg-stone-50 text-stone-900">

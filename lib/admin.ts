@@ -4,6 +4,8 @@ import { sql } from "@/lib/db";
 import { EMPTY_LANDING_PAGE_CONTENT, LANDING_IMAGE_SLOTS, type LandingPageContent, type SiteContent } from "@/lib/types";
 const scrypt = promisify(scryptCallback);
 type AdminRow = { id: number; username: string; salt: string; password_hash: string };
+export type Inquiry = { id: string; name: string; email: string; phone: string; message: string; createdAt: string; status: "new" | "read" | "contacted" };
+type InquiryRow = { id: string; name: string; email: string | null; phone: string | null; message: string; created_at: string | Date; status: Inquiry["status"] };
 export async function configured() { const rows = await sql`SELECT id FROM admins LIMIT 1`; return rows.length > 0; }
 export async function createAdminAccount(username: string, email: string, password: string) {
   const salt = randomBytes(16).toString("hex");
@@ -28,12 +30,32 @@ export async function validSession(value?: string) {
   return a.length === b.length && timingSafeEqual(a,b);
 }
 export async function getContent(): Promise<SiteContent> {
-  const [content, pictures] = await Promise.all([sql`SELECT price, description FROM site_content WHERE id=1`, sql`SELECT secure_url FROM gallery_images ORDER BY position ASC, id DESC`]);
+  const [content, pictureRows] = await Promise.all([sql`SELECT price, description FROM site_content WHERE id=1`, sql`SELECT secure_url FROM gallery_images ORDER BY position ASC, id DESC`]);
   const row = content[0] as {price:string;description:string}|undefined;
-  return { price: row?.price ?? "", description: row?.description ?? "", pictures: pictures.map((p: {secure_url:string}) => p.secure_url) };
+  const pictures = pictureRows as { secure_url: string }[];
+  return { price: row?.price ?? "", description: row?.description ?? "", pictures: pictures.map((picture) => picture.secure_url) };
 }
 export async function setContent(value: SiteContent) {
   await sql`INSERT INTO site_content (id,price,description) VALUES (1,${value.price},${value.description}) ON CONFLICT (id) DO UPDATE SET price=EXCLUDED.price, description=EXCLUDED.description, updated_at=NOW()`;
+}
+export async function getInquiries(): Promise<Inquiry[]> {
+  const rows = await sql`SELECT id, name, email, phone, message, created_at, status FROM inquiries ORDER BY created_at DESC` as InquiryRow[];
+  return rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    email: row.email ?? "",
+    phone: row.phone ?? "",
+    message: row.message,
+    createdAt: new Date(row.created_at).toISOString(),
+    status: row.status,
+  }));
+}
+export async function saveInquiry(value: Inquiry) {
+  await sql`INSERT INTO inquiries (id, name, email, phone, message, created_at, status) VALUES (${value.id}, ${value.name}, ${value.email}, ${value.phone}, ${value.message}, ${value.createdAt}, ${value.status})`;
+}
+export async function updateInquiry(id: string, status: Inquiry["status"]) {
+  const rows = await sql`UPDATE inquiries SET status=${status} WHERE id=${id} RETURNING id`;
+  return rows.length > 0;
 }
 export async function addGalleryImage(publicId: string, secureUrl: string) {
   await sql`INSERT INTO gallery_images (public_id,secure_url,position) VALUES (${publicId},${secureUrl},0)`;
